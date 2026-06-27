@@ -1,0 +1,28 @@
+<% IF session.user %>
+<p>Hi, <a href="/user/<% session.user.id %>"><% session.user.username %></a></p>
+<div style="margin-left: 1440px;"><a href="/logout">Logout</a></div>
+<%IF session.user.canread %>
+<% IF articles.size %>
+<% FOREACH article IN articles %>
+<p>
+<% loop.count %>&nbsp;
+<% article.title %>&nbsp;
+<a href="/article/<% article.id %>"><% article.summary %></a>&nbsp;
+<% article.author %>&nbsp;
+<% IF session.user.canwrite %>
+<a href="/change/<% article.id %>">Update</a>&nbsp;
+<% END %>
+<% IF session.user.canexecute %>
+<a href="/remove/<% article.id %>">Delete</a>
+<% END %>
+</p>
+<% END %>
+<% ELSE %>
+No Articles.
+<% END %>
+<% ELSE %>
+<p>User not priviledged.</p>
+<% END %>
+<% ELSE %>
+<p>User session ended.</p>
+<% END %>

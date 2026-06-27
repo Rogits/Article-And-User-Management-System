@@ -1,0 +1,54 @@
+<form action="/update" method="post">
+<input type="hidden" name="id" value="<% user.id %>">
+<label for="fname">First Name</label>
+<input type="text" name="fname" value="<% user.firstname %>">
+<br><br>
+<label for="lname">Last Name</label>
+<input type="text" name="lname" value="<% user.lastname %>">
+<br><br>
+<label for="uname">Username</label>
+<input type="text" name="uname" value="<% user.username %>">
+<br><br>
+<label for="email">Email</label>
+<input type="text" name="email" value="<% user.email %>">
+<br><br>
+<label for="address">Address</label>
+<input type="text" name="address" value="<% user.address %>">
+<br><br>
+<label for="password">Password</label>
+<input type="password" name="password" value="<% user.password %>">
+<br><br>
+<label for="repeatpassword">Repeat Password</label>
+<input type="password" name="repeatpassword" value="<% user.password %>">
+<br><br>
+<% IF session.user.username == user.username %>
+<% ELSE %>
+<% IF session.user.isadmin %>
+<label for="admin">Admin</label>
+<input type="radio" id="yes" name="admin" value="1" <% IF user.isadmin == 1 %>checked<% END %>>
+<label for="yes">Yes</label>
+<input type="radio" id="no" name="admin" value="0" <% IF user.isadmin == 0 %>checked<% END %>>
+<label for="no">No</label>
+<br><br>
+<label for="read">Read Ability </label>
+<input type="radio" id="yes" name="read" value="1" <% IF user.canread == 1 %>checked<% END %>>
+<label for="yes">Yes</label>
+<input type="radio" id="no" name="read" value="0" <% IF user.canread == 0 %>checked<% END %>>
+<label for="no">No</label>
+<br><br>
+<label for="write">Write Ability</label>
+<input type="radio" id="yes" name="write" value="1" <% IF user.canwrite == 1 %>checked<% END %>>
+<label for="yes">Yes</label>
+<input type="radio" id="no" name="write" value="0" <% IF user.canwrite == 0 %>checked<% END %>>
+<label for="no">No</label> 
+<br><br>
+<label for="execute">Execute Ability</label>
+<input type="radio" id="yes" name="execute" value="1" <% IF user.canexecute == 1 %>checked<% END %>>
+<label for="yes">Yes</label>
+<input type="radio" id="no" name="execute" value="0" <% IF user.canexecute == 0 %>checked<% END %>>
+<label for="no">No</label>
+<% END %>
+<% END %>
+<br><br>
+<input type="submit" value="Update">
+</form>

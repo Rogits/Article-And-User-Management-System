@@ -1,0 +1,42 @@
+<p><a href="/articles">Home</a></p>
+<p>Hi, <% user.username %></p>
+<div style="margin-left: 1440px;"><a href="/logout">Logout</a></div>
+<p>First Name: <% user.firstname %></p>
+<p>Last Name: <% user.lastname %></p>
+<p>Username: <% user.username %></p>
+<p>Email: <% user.email %></p>
+<p>Address: <% user.address %></p>
+<p>Admin: 
+<% IF user.isadmin %>
+YES
+<% ELSE %>
+NO
+<% END %>
+</p>
+<p>Read Ability: 
+<% IF user.canread %>
+YES
+<% ELSE %>
+NO
+<% END %>
+</p>
+<p>Write Ability:
+<% IF user.canwrite %>
+YES
+<% ELSE %>
+NO
+<% END %>
+<p>Execute Ability: 
+<% IF user.canexecute %>
+YES
+<% ELSE %>
+NO
+<% END %>
+</p>
+<p>
+<a href="/update/<% user.id %>">Update</a>
+&nbsp;&nbsp;
+<% IF session.user.isadmin %>
+<a href="/users">View All</a>
+<% END %>
+</p>

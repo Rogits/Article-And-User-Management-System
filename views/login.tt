@@ -1,0 +1,16 @@
+<% IF session.user %>
+<p><a href="/articles">Home</a></p>
+<p<p>Hi, <a href="/user/<% session.user.id %>"><% session.user.username %></a></p>
+<div style="margin-left: 1440px;"><a href="/logout">Logout</a></div>
+<% ELSE %>
+<form action="/login" method="post">
+	<label for="username">Username</label>
+	<input type="text" name="username">
+	<br><br>
+	<label for="password">Password</label>
+	<input type="password" name="password">
+	<br><br>
+	<input type="submit" value="Login">
+</form>
+<p>Create an account <a href="/create">here</a></p>
+<% END %>

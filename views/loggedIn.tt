@@ -1,0 +1,13 @@
+<% IF user %>
+<p><a href="/articles">Home</a></p>
+<div style="margin-left: 1440px;"><a href="/logout">Logout</a></div>
+<p>Hi, <a href="/user/<% session.user.id %>"><% session.user.username %></a></p>
+<p>
+<% IF session.user.isadmin %>
+<a href="/create">Create New User</a>&nbsp;&nbsp;
+<% END %>
+<% IF session.user.canwrite %>
+<a href="/add">Create New Article</a>
+<% END %>
+</p>
+<% END %>

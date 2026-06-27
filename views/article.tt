@@ -1,0 +1,30 @@
+<% IF session.user %>
+<p>Hi, <a href="/user/<% session.user.id %>"><% session.user.username %></a></p>
+<div style="margin-left: 1440px;"><a href="/logout">Logout</a></div>
+<% IF session.user.canread %>
+<p>
+Title:  
+<% article.title %>
+</p>
+<p>
+Summary: 
+<% article.summary %>
+</p>
+<p>
+Content:
+<% article.content %>
+</p>
+<p>
+Created at: 
+<% article.created_at %>
+</p>
+<p>
+Author ID:
+<% article.author %> 
+</p>
+<% ELSE %>
+No priviledges held.
+<% END %>
+<% ELSE %>
+Session expired.
+<% END %>
